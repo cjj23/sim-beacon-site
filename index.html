@@ -130,6 +130,14 @@
 
   a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:8px}
 
+  /* Promo video: hero loop in the header, full demo in its own section. */
+  .hero-media{margin-top:36px;border:1px solid var(--hero-line);border-radius:16px;overflow:hidden;
+    background:#0B1B2A;box-shadow:0 22px 60px -28px rgba(0,0,0,.7);max-width:820px}
+  .hero-media video{display:block;width:100%;height:auto}
+  .demo-frame{margin-top:34px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:#0B1B2A;box-shadow:0 20px 56px -30px rgba(10,36,64,.5);max-width:900px}
+  .demo-frame video{display:block;width:100%;height:auto;cursor:pointer}
+
   @media (max-width:760px){
     .steps,.cards,.plans,.eplist{grid-template-columns:1fr}
     .plans{max-width:460px}
@@ -164,7 +172,17 @@
 
     <div class="cta-row">
       <a class="btn btn-primary" href="https://apps.apple.com/gb/app/sim-beacon/id6797911650" target="_blank" rel="noopener">Download on the App Store</a>
+      <a class="btn btn-ghost" href="#demo">Watch it work</a>
       <a class="btn btn-ghost" href="#enterprise">Enterprise enquiries</a>
+    </div>
+
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+             poster="promo/sim-beacon-poster.jpg"
+             aria-label="Sim Beacon transmitting a simulator position to ForeFlight on an iPad">
+        <source src="promo/sim-beacon-hero-loop.webm" type="video/webm">
+        <source src="promo/sim-beacon-hero-loop.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </header>
@@ -173,6 +191,21 @@
   <div class="wrap">
     <p class="lead">Your EFB needs a position. Most simulators won't give it one.</p>
     <p class="section-intro">Full-flight and training simulators rarely expose their position in a form an iPad EFB can read, and wiring into one usually isn't an option. Sim Beacon reads the position straight off the operator's screen with your iPhone camera and streams it to the EFB &mdash; so it works even on closed simulators with no data output of their own.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <p class="eyebrow seceyebrow">See it in action</p>
+    <p class="lead">From the simulator screen to a live moving map.</p>
+    <p class="section-intro">A short walk-through: Sim Beacon reads a simulator's position and drives a real EFB over Wi-Fi &mdash; the iPad's own-ship moving in step with the sim, with track and ground speed.</p>
+    <div class="demo-frame">
+      <video class="demo-video" controls playsinline preload="none"
+             poster="promo/sim-beacon-poster.jpg"
+             aria-label="Sim Beacon demonstration video">
+        <source src="promo/sim-beacon-demo.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 </section>
 
