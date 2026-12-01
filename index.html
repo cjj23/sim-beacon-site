@@ -89,6 +89,10 @@
   .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px 20px;min-width:0}
   .card h3{font-size:1.1rem;letter-spacing:-.005em}
   .card p{color:var(--muted);font-size:.95rem;margin-top:7px}
+  .honest{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .honest .card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem}
+  .honest .card li{margin-top:6px}
+  .honest .card li b{color:var(--ink);font-weight:600}
   .card .proto{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);margin-top:12px;letter-spacing:.03em}
   .noninvasive{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
   .noninvasive b{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
@@ -139,7 +143,7 @@
   .demo-frame video{display:block;width:100%;height:auto;cursor:pointer}
 
   @media (max-width:760px){
-    .steps,.cards,.plans,.eplist{grid-template-columns:1fr}
+    .steps,.cards,.plans,.eplist,.honest{grid-template-columns:1fr}
     .plans{max-width:460px}
   }
 </style>
@@ -165,7 +169,7 @@
     <p class="lede">Sim Beacon sends your flight simulator's position to ForeFlight, FliteDeck Pro and other EFB apps over Wi-Fi &mdash; with no cables, no data port, and no changes to the simulator.</p>
 
     <div class="readout" aria-label="Example transmitted position">
-      <div class="r-top"><span class="dot"></span>Transmitting &middot; 2 Hz</div>
+      <div class="r-top"><span class="dot"></span>Transmitting &middot; 5 Hz</div>
       <div class="coord">N 51 56 42.67&nbsp;&nbsp;W 000 04 10.90</div>
       <div class="r-bot">XGPS 49002 &middot; GDL 90 4000 &middot; ForeFlight &check;</div>
     </div>
@@ -252,6 +256,25 @@
         <h3>One or several iPads</h3>
         <p>Drive a single EFB, or transmit to a whole row of them at once for a crew.</p>
         <div class="proto">Up to 3 devices &middot; Pro</div>
+      </div>
+    </div>
+    <div class="honest">
+      <div class="card">
+        <h3>Tested &amp; supported</h3>
+        <ul>
+          <li><b>ForeFlight</b> &mdash; tested throughout development, via its X-Plane (XGPS) input.</li>
+          <li><b>FliteDeck Pro, Garmin Pilot</b> and other GDL 90 EFBs &mdash; supported through the standard portable-receiver format.</li>
+          <li><b>Simulator screens</b> &mdash; any display showing latitude and longitude in degrees-minutes-seconds or decimal minutes.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Honest limitations</h3>
+        <ul>
+          <li>The sim must <b>show its position on screen</b>, e.g. an instructor station or nav page. If it never displays lat/long, there is nothing to read.</li>
+          <li>The iPhone needs a <b>mount with a clear view</b> of that readout. Reading takes about a second, so the EFB runs a moment behind the sim.</li>
+          <li><b>Position only</b>: altitude is sent as a fixed value, and there is no traffic or weather.</li>
+          <li>Phone and iPad must share a network. Some managed Wi-Fi blocks device-to-device traffic; the iPhone's Personal Hotspot avoids that.</li>
+        </ul>
       </div>
     </div>
     <div class="noninvasive">
